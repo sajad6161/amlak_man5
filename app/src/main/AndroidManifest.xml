@@ -9,11 +9,15 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
-            android:name="com.example.amlak.EditPropertyActivity"
+            android:name=".EditPropertyActivity"
             android:exported="false" />
 
         <activity
-            android:name="com.example.amlak.MainActivity"
+            android:name=".AddPropertyActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
             android:exported="true">
 
             <intent-filter>
