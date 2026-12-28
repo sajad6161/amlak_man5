@@ -1,0 +1,76 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ویرایش اطلاعات ملک"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            android:gravity="center"
+            android:padding="16dp" />
+
+        <EditText
+            android:id="@+id/etEditTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="عنوان ملک"
+            android:inputType="text"
+            android:padding="14dp" />
+
+        <EditText
+            android:id="@+id/etEditAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="آدرس ملک"
+            android:inputType="textPostalAddress"
+            android:padding="14dp" />
+
+        <EditText
+            android:id="@+id/etEditPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="قیمت ملک"
+            android:inputType="numberDecimal"
+            android:padding="14dp" />
+
+        <EditText
+            android:id="@+id/etEditArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="متراژ (متر مربع)"
+            android:inputType="numberDecimal"
+            android:padding="14dp" />
+
+        <EditText
+            android:id="@+id/etEditRooms"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="تعداد اتاق"
+            android:inputType="number"
+            android:padding="14dp" />
+
+        <Button
+            android:id="@+id/btnUpdateProperty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ذخیره تغییرات"
+            android:textSize="18sp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#1976D2"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>
