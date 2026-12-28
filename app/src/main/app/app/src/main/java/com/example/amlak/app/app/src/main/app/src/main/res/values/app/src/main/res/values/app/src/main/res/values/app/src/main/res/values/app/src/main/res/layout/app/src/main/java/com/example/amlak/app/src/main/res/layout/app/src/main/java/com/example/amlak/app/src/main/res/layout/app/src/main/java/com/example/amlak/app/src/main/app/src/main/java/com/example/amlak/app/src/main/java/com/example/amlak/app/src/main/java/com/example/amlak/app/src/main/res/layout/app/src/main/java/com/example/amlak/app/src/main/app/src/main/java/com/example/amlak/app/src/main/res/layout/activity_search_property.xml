@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F5F5F5">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="جستجوی املاک"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#6750A4"
+        android:gravity="center"
+        android:padding="15dp"/>
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="عنوان یا آدرس ملک را وارد کنید"
+        android:singleLine="true"/>
+
+    <Button
+        android:id="@+id/btnSearchProperty"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="جستجو"/>
+
+    <ListView
+        android:id="@+id/listSearchResults"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:divider="#CCCCCC"
+        android:dividerHeight="1dp"/>
+
+</LinearLayout>
