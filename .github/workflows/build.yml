@@ -3,8 +3,7 @@ name: Android APK Build
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -12,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -22,47 +21,32 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          echo "SDK Manager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Find Gradle Wrapper
         id: project
-        shell: bash
         run: |
-          echo "Searching for gradlew..."
-
-          FILE=$(find . -type f -name gradlew \
-            -not -path '*/.gradle/*' | head -n 1)
-
+          FILE=$(find . -type f -name gradlew -not -path '*/.gradle/*' | head -n 1)
           if [ -z "$FILE" ]; then
-            echo "ERROR: gradlew not found!"
-            echo "Project files:"
-            find . -maxdepth 6 -type f | head -200
+            echo "ERROR: gradlew not found"
             exit 1
           fi
-
           DIR=$(dirname "$FILE")
-          DIR=$(realpath "$DIR")
+          echo "dir=$(realpath "$DIR")" >> "$GITHUB_OUTPUT"
 
-          echo "Found Gradle Wrapper: $FILE"
-          echo "Project directory: $DIR"
-
-          echo "project_dir=$DIR" >> "$GITHUB_OUTPUT"
-
-      - name: Grant Execute Permission
+      - name: Build APK
         run: |
-          chmod +x "${{ steps.project.outputs.project_dir }}/gradlew"
-
-      - name: Build Debug APK
-        run: |
-          cd "${{ steps.project.outputs.project_dir }}"
+          cd "${{ steps.project.outputs.dir }}"
+          chmod +x gradlew
           ./gradlew --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Amlak-Android-APK
+          name: Amlak-APK
           path: '**/build/outputs/apk/debug/*.apk'
           if-no-files-found: error
-          retention-days: 7
