@@ -26,33 +26,66 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK packages
         run: |
           sdkmanager --licenses
-          sdkmanager \
+          sdkmanager --install \
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Check project files
+      - name: Inspect project structure
+        shell: bash
         run: |
-          echo "ROOT FILES:"
-          ls -la
-          echo "SETTINGS:"
-          cat settings.gradle
-          echo "BUILD:"
-          cat build.gradle
+          echo "===== PROJECT FILES ====="
+          find . -maxdepth 6 -type f \
+            \( -name "settings.gradle" \
+            -o -name "settings.gradle.kts" \
+            -o -name "build.gradle" \
+            -o -name "build.gradle.kts" \
+            -o -name "gradlew" \) \
+            -not -path '*/.gradle/*'
 
-      - name: Build APK
+      - name: Find Android project
+        id: project
+        shell: bash
         run: |
-          gradle --no-daemon assembleDebug
+          FILE=$(find . -type f \
+            \( -name settings.gradle -o -name settings.gradle.kts \) \
+            -not -path '*/.gradle/*' \
+            -not -path '*/build/*' | head -n 1)
+
+          if [ -z "$FILE" ]; then
+            echo "ERROR: settings.gradle not found"
+            exit 1
+          fi
+
+          DIR=$(dirname "$FILE")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          echo "Project directory: $DIR"
+
+      - name: Verify Gradle configuration
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          echo "===== SETTINGS ====="
+          cat settings.gradle 2>/dev/null || cat settings.gradle.kts
+
+          echo "===== ROOT BUILD ====="
+          cat build.gradle 2>/dev/null || true
+
+      - name: Build Debug APK
+        working-directory: ${{ steps.project.outputs.dir }}
+        run: |
+          gradle --no-daemon assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
