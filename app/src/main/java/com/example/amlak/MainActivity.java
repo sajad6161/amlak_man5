@@ -31,8 +31,20 @@ public class MainActivity extends Activity {
         title.setTextSize(26);
         title.setGravity(Gravity.CENTER);
         title.setPadding(10, 20, 10, 20);
-
         root.addView(title);
+
+        Button addButton = new Button(this);
+        addButton.setText("ثبت ملک جدید");
+
+        addButton.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                MainActivity.this,
+                AddPropertyActivity.class
+            );
+            startActivity(intent);
+        });
+
+        root.addView(addButton);
 
         ScrollView scrollView = new ScrollView(this);
 
@@ -82,9 +94,7 @@ public class MainActivity extends Activity {
             JSONObject property =
                 properties.optJSONObject(i);
 
-            if (property == null) {
-                continue;
-            }
+            if (property == null) continue;
 
             final int position = i;
 
@@ -94,16 +104,15 @@ public class MainActivity extends Activity {
 
             TextView details = new TextView(this);
 
-            String text =
+            details.setText(
                 "عنوان: " + property.optString("title") +
                 "\nآدرس: " + property.optString("address") +
                 "\nقیمت: " + property.optString("price") +
                 "\nمتراژ: " + property.optString("area") +
-                "\nاتاق: " + property.optString("rooms");
+                "\nاتاق: " + property.optString("rooms")
+            );
 
-            details.setText(text);
             details.setTextSize(17);
-
             card.addView(details);
 
             Button editButton = new Button(this);
@@ -117,21 +126,11 @@ public class MainActivity extends Activity {
                 );
 
                 intent.putExtra("position", position);
-
                 startActivity(intent);
             });
 
             card.addView(editButton);
-
             propertyList.addView(card);
-
-            ViewGroup.LayoutParams params =
-                card.getLayoutParams();
-
-            if (params instanceof LinearLayout.LayoutParams) {
-                ((LinearLayout.LayoutParams) params).bottomMargin = 20;
-                card.setLayoutParams(params);
-            }
         }
     }
 }
