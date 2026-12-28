@@ -69,4 +69,40 @@ public class PropertyStorage {
 
         saveProperties(context, properties);
     }
+
+    public static void updateProperty(
+        Context context,
+        int position,
+        String title,
+        String address,
+        String price,
+        String area,
+        String rooms
+    ) {
+
+        JSONArray properties = getProperties(context);
+
+        if (position < 0 || position >= properties.length()) {
+            return;
+        }
+
+        JSONObject property = properties.optJSONObject(position);
+
+        if (property == null) {
+            return;
+        }
+
+        try {
+            property.put("title", title);
+            property.put("address", address);
+            property.put("price", price);
+            property.put("area", area);
+            property.put("rooms", rooms);
+
+            saveProperties(context, properties);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
