@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="25dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="درباره املاک من"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#6750A4"
+            android:gravity="center"
+            android:padding="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="به اپلیکیشن املاک من خوش آمدید.
+
+این برنامه برای ثبت، ذخیره، مشاهده و جستجوی اطلاعات املاک طراحی شده است.
+
+امکانات برنامه:
+- ثبت ملک جدید
+- ذخیره اطلاعات ملک
+- مشاهده لیست املاک
+- جستجوی املاک
+
+نسخه برنامه: 1.0"
+            android:textSize="18sp"
+            android:textColor="#333333"
+            android:gravity="right"
+            android:lineSpacingExtra="8dp"
+            android:padding="15dp"/>
+
+    </LinearLayout>
+</ScrollView>
