@@ -1,0 +1,10 @@
+<TextView
+    android:id="@+id/txtPropertyCount"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="تعداد املاک ثبت شده: ۰"
+    android:textSize="19sp"
+    android:textStyle="bold"
+    android:textColor="#333333"
+    android:gravity="center"
+    android:padding="18dp"/>
