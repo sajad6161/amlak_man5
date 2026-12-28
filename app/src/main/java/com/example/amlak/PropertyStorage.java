@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class PropertyStorage {
 
@@ -18,10 +19,10 @@ public class PropertyStorage {
                 Context.MODE_PRIVATE
             );
 
-        String json = prefs.getString(KEY_PROPERTIES, "[]");
-
         try {
-            return new JSONArray(json);
+            return new JSONArray(
+                prefs.getString(KEY_PROPERTIES, "[]")
+            );
         } catch (Exception e) {
             return new JSONArray();
         }
@@ -31,7 +32,6 @@ public class PropertyStorage {
         Context context,
         JSONArray properties
     ) {
-
         SharedPreferences prefs =
             context.getSharedPreferences(
                 PREFS_NAME,
@@ -45,11 +45,26 @@ public class PropertyStorage {
 
     public static void addProperty(
         Context context,
-        org.json.JSONObject property
+        String title,
+        String address,
+        String price,
+        String area,
+        String rooms
     ) {
 
-        JSONArray properties = getProperties(context);
+        JSONObject property = new JSONObject();
 
+        try {
+            property.put("title", title);
+            property.put("address", address);
+            property.put("price", price);
+            property.put("area", area);
+            property.put("rooms", rooms);
+        } catch (Exception e) {
+            return;
+        }
+
+        JSONArray properties = getProperties(context);
         properties.put(property);
 
         saveProperties(context, properties);
