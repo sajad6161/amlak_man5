@@ -2,17 +2,17 @@
 name: Android APK Build
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Java
@@ -21,48 +21,31 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Find Android Project
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Find Gradle Project
         id: project
-        shell: bash
         run: |
-          echo "Searching for Android project..."
-
-          SETTINGS=$(find . -type f \
-            \( -name settings.gradle -o -name settings.gradle.kts \) \
-            -not -path '*/.gradle/*' | head -n 1)
-
-          if [ -z "$SETTINGS" ]; then
-            echo "ERROR: settings.gradle not found!"
+          FILE=$(find . -type f \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "Gradle project not found"
             exit 1
           fi
+          DIR=$(dirname "$FILE")
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
 
-          PROJECT_DIR=$(dirname "$SETTINGS")
-          PROJECT_DIR=$(realpath "$PROJECT_DIR")
-
-          echo "Project directory: $PROJECT_DIR"
-          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
-
-          ls -la "$PROJECT_DIR"
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Build Debug APK
-        shell: bash
+      - name: Build APK
         run: |
-          PROJECT="${{ steps.project.outputs.project_dir }}"
-
-          if [ ! -f "$PROJECT/gradlew" ]; then
-            echo "ERROR: Gradle wrapper not found in $PROJECT"
-            echo "Please add gradlew and gradle/wrapper files to repository."
+          cd "${{ steps.project.outputs.dir }}"
+          if [ ! -f gradlew ]; then
+            echo "gradlew is missing"
             exit 1
           fi
-
-          chmod +x "$PROJECT/gradlew"
-
-          cd "$PROJECT"
-
-          ./gradlew --no-daemon assembleDebug
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
